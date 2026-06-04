@@ -1,0 +1,249 @@
+/* ===== ESTILOS EXCLUSIVOS DEL PANEL ADMIN ===== */
+
+/* Métricas */
+.metricas-admin {
+    display: flex;
+    width: 100%;
+    padding: 1rem;
+    text-align: center;
+}
+.tarjeta-metrica {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    column-gap: 1rem;
+}
+.tarjeta-metrica__campo {
+    width: 100%;
+    text-decoration: none;
+    text-align: center;
+    align-content: center;
+    background: var(--hoverClaro);
+    border: 1px solid var(--primaryClaro);
+    border-left: 4px solid var(--primaryClaro);
+    border-radius: 0.8rem;
+    padding: 0.8rem 0.5rem;
+    transition: var(--transition);
+}
+.tarjeta-metrica__campo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.metricas-admin h3 {
+    text-transform: uppercase;
+    color: var(--primaryClaro);
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+}
+.metricas-admin h2 {
+    color: var(--textClaro);
+    font-size: 1.6rem;
+    margin: 0;
+}
+
+/* Altas generales y limpieza manual */
+.alta {
+    width: 100%;
+    padding: 1rem;
+}
+.alta__texto {
+    color: var(--primaryClaro);
+    text-align: center;
+    margin: 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--primaryClaro);
+    font-size: 1.4rem;
+}
+.alta__categorias {
+    display: grid;
+    width: 100%;
+    justify-content: center;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+.alta__categorias__categoria {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    border: 1px solid var(--primaryClaro);
+    border-left: 4px solid var(--primaryClaro);
+    background-color: var(--hoverClaro);
+    border-radius: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    margin: 0;
+    color: var(--primaryClaro);
+    font-weight: 700;
+    text-decoration: none;
+    transition: var(--transition);
+    font-size: 1.1rem;
+}
+.alta__categorias__categoria h3 {
+    font-size: 1.1rem;
+    margin: 0;
+}
+.alta__categorias__categoria small {
+    font-size: 0.7rem;
+}
+.alta__categorias__categoria:hover {
+    background-color: var(--primaryClaro);
+    color: var(--surfaceClaro);
+    transform: translateY(-2px);
+}
+
+/* Modo oscuro para admin (métricas y altas) */
+body.modo-oscuro .tarjeta-metrica__campo {
+    border: 1px solid var(--primaryOscuro);
+    border-left: 4px solid var(--primaryOscuro);
+    background: var(--borderOscuro);
+}
+body.modo-oscuro .metricas-admin h3 {
+    color: var(--primaryOscuro);
+}
+body.modo-oscuro .metricas-admin h2 {
+    color: var(--textLightOscuro);
+}
+body.modo-oscuro .alta__texto {
+    color: var(--primaryOscuro);
+    border-bottom: 1px solid var(--primaryOscuro);
+}
+body.modo-oscuro .alta__categorias__categoria {
+    border: 1px solid var(--primaryOscuro);
+    border-left: 4px solid var(--primaryOscuro);
+    color: var(--textLightOscuro);
+    background: var(--borderOscuro);
+}
+body.modo-oscuro .alta__categorias__categoria:hover {
+    background: var(--primaryOscuro);
+    color: var(--bgOscuro);
+}
+
+/* ===== ESTILOS PARA TABLAS CONSULTAS (scroll individual y filtros) ===== */
+.tabla-contenedor {
+    margin-bottom: 2rem;
+}
+.tabla-scroll {
+    overflow-x: auto;
+    border-radius: 0.8rem;
+    border: 1px solid var(--borderClaro);
+    background: var(--surfaceClaro);
+}
+body.modo-oscuro .tabla-scroll {
+    border-color: var(--borderOscuro);
+    background: var(--surfaceElevadoOscuro);
+}
+.tabla-general {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.3rem;
+    min-width: 600px;
+}
+.tabla-general th,
+.tabla-general td {
+    padding: 1rem 1.2rem;
+    text-align: left;
+    border-bottom: 1px solid var(--borderClaro);
+}
+body.modo-oscuro .tabla-general th,
+body.modo-oscuro .tabla-general td {
+    border-bottom-color: var(--borderOscuro);
+}
+/* Encabezados principales */
+.encabezados-principales th {
+    background: var(--primaryClaro);
+    color: white;
+    font-weight: 700;
+    font-size: 1.3rem;
+    white-space: nowrap;
+}
+body.modo-oscuro .encabezados-principales th {
+    background: var(--primaryOscuro);
+    color: var(--bgOscuro);
+}
+/* Fila de filtros */
+.filtros-fila {
+    background: var(--surfaceClaro);
+}
+body.modo-oscuro .filtros-fila {
+    background: var(--surfaceOscuro);
+}
+.filtro-celda {
+    padding: 0.5rem !important;
+}
+.filtro-columna {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid var(--borderClaro);
+    border-radius: 0.4rem;
+    background: var(--bgClaro);
+    color: var(--textClaro);
+    font-size: 1.2rem;
+    transition: all 0.2s;
+}
+.filtro-columna:focus {
+    outline: none;
+    border-color: var(--primaryClaro);
+    box-shadow: 0 0 0 2px rgba(124,58,237,0.2);
+}
+body.modo-oscuro .filtro-columna {
+    background: var(--surfaceOscuro);
+    border-color: var(--borderOscuro);
+    color: var(--textOscuro);
+}
+body.modo-oscuro .filtro-columna:focus {
+    border-color: var(--primaryOscuro);
+    box-shadow: 0 0 0 2px rgba(168,85,247,0.2);
+}
+
+/* Título de consultas */
+.consultas-titulo {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    color: var(--primaryClaro);
+    border-bottom: 2px solid var(--primaryClaro);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+}
+body.modo-oscuro .consultas-titulo {
+    color: var(--primaryOscuro);
+    border-bottom-color: var(--primaryOscuro);
+}
+
+/* No-data */
+.no-data {
+    text-align: center;
+    padding: 0.8rem;
+    background: var(--hoverClaro);
+    border-radius: 0.6rem;
+    color: var(--textLightClaro);
+    font-size: 1.2rem;
+}
+body.modo-oscuro .no-data {
+    background: var(--surfaceOscuro);
+    color: var(--textLightOscuro);
+}
+
+/* Responsive para admin */
+@media (max-width: 768px) {
+    .tarjeta-metrica {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .alta__categorias {
+        grid-template-columns: 1fr;
+    }
+    .filtro-columna {
+        font-size: 1rem;
+        padding: 0.4rem;
+    }
+    .tabla-general {
+        font-size: 1.2rem;
+        min-width: 500px;
+    }
+    .tabla-general th,
+    .tabla-general td {
+        padding: 0.6rem 0.8rem;
+    }
+}
